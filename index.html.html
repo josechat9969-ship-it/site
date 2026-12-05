@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pro Torque | Mecânica Automotiva</title>
+<style>
+:root{
+  --bg:#0b0d10;
+  --panel:#13171d;
+  --panel2:#191e26;
+  --ink:#f3f4f6;
+  --muted:#9ca3af;
+  --line:#262c36;
+  --red:#dc2626;
+  --red-dark:#991b1b;
+  --red-soft:rgba(220,38,38,.14);
+  --nav:#07090b;
+  --green:#16a34a;
+  --amber:#d97706;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 Inter,system-ui,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--red);color:#fff;font-weight:650;transition:.15s}
+button:hover{background:#ef4444}
+button.secondary{background:#1f252f;color:#e5e7eb;border:1px solid var(--line)}
+button.secondary:hover{background:#28303d}
+button.success{background:rgba(22,163,74,.18);color:#4ade80;border:1px solid rgba(22,163,74,.35)}
+button.danger{background:rgba(220,38,38,.16);color:#f87171;border:1px solid rgba(220,38,38,.35)}
+button.small{padding:6px 10px;font-size:12px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.wrap{max-width:1180px;margin:auto;padding:24px}
+
+/* Logo */
+.logo-box{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.logo-text{display:flex;flex-direction:column;line-height:1.05}
+.logo-emblem{display:block;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65))}
+.logo-title-metal{font-size:21px;font-weight:900;font-style:italic;letter-spacing:1.2px;text-transform:uppercase;display:flex;gap:6px;align-items:center}
+.logo-title-metal .pro{background:linear-gradient(180deg,#ffffff 0%,#b4bcc8 55%,#7c8594 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-title-metal .torque{background:linear-gradient(180deg,#ff4d4d 0%,#dc2626 55%,#991b1b 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-tagline-row{display:flex;align-items:center;gap:6px;margin-top:3px}
+.logo-tagline-row::before,.logo-tagline-row::after{content:"";height:1.5px;flex:1;background:linear-gradient(90deg,transparent,#dc2626,transparent);min-width:14px}
+.logo-tagline-row span{font-size:9px;letter-spacing:2.4px;color:#d1d5db;font-weight:700;text-transform:uppercase;white-space:nowrap}
+
+/* Público */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;background:var(--nav);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.navlinks button{background:transparent;color:#d1d5db}
+.navlinks button:hover{background:#191e26;color:#fff}
+.navlinks button.btn-adm{background:var(--red);color:#fff}
+.navlinks button.btn-adm:hover{background:#ef4444}
+
+.hero{padding:56px 32px;border-radius:22px;background:radial-gradient(circle at top right,#3b0d0d 0%,#12151a 52%,#090b0e 100%);border:1px solid #2b1818;color:white;display:grid;grid-template-columns:1.35fr .85fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,4.8vw,48px);line-height:1.08;margin:12px 0}
+.hero p{color:#d1d5db;font-size:16px;max-width:650px}
+.hero .visual{background:#0b0d10cc;border:1px solid #381c1c;border-radius:18px;padding:28px 20px;text-align:center}
+.tag{display:inline-block;border-radius:99px;background:var(--red-soft);border:1px solid rgba(220,38,38,.4);color:#fca5a5;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.8px}
+
+.section{padding:36px 0}
+.section h2{font-size:26px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.card,.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card{border-top:2px solid #2b1818}
+.card h3{margin:4px 0 8px;color:#fff;font-size:17px}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.footer{padding:26px;text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:20px}
+
+/* Login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at center,#2b0b0b 0%,#080a0d 75%)}
+.loginbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;width:min(420px,100%);box-shadow:0 24px 70px #0009}
+.loginbox h1{margin:14px 0 4px;font-size:22px}
+.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+.field label{font-size:12px;font-weight:700;color:#d1d5db}
+.field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid #2e3643;border-radius:8px;background:#0d1015;color:#f9fafb}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red)}
+.field textarea{min-height:66px}
+
+/* Admin */
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:var(--nav);color:white;padding:18px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.sidebar .logo-box{padding:6px 8px 20px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sidebtn{width:100%;text-align:left;background:transparent;color:#9ca3af;margin:3px 0;font-weight:550;display:flex;align-items:center;gap:9px}
+.sidebtn.active,.sidebtn:hover{background:#1d1215;color:#fff;border-left:3px solid var(--red)}
+.sidebtn .ico{font-size:15px}
+.main{min-width:0;background:var(--bg)}
+.head{height:68px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.content{padding:24px;max-width:1480px;margin:auto}
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.pagehead h1{font-size:24px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{border-top:3px solid var(--red)}
+.stat .label{color:var(--muted);font-size:12px}
+.stat .value{font-size:24px;font-weight:800;margin:5px 0;color:#fff}
+.stat .hint{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.toolbar input,.toolbar select{padding:9px 11px;border:1px solid #2e3643;border-radius:8px;background:#13171d;color:#f3f4f6}
+.tablewrap{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;color:var(--muted);background:#0f1217}
+td{font-size:13px}
+.status{border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700;background:#1f252f;color:#e5e7eb}
+.status.ok{background:rgba(22,163,74,.18);color:#4ade80}
+.status.warn{background:rgba(217,119,6,.2);color:#fbbf24}
+.status.bad{background:rgba(220,38,38,.2);color:#f87171}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.modalbg{position:fixed;inset:0;background:#000000b8;display:grid;place-items:center;padding:16px;z-index:20}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(820px,100%);max-height:92vh;overflow:auto}
+.modal h2{margin:0 0 12px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.formgrid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.notice{padding:12px;border-radius:9px;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.3);color:#fca5a5;font-size:12px;margin:12px 0}
+.docline{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.chartbar{height:10px;background:#1f252f;border-radius:99px;overflow:hidden}
+.chartbar span{display:block;height:100%;background:var(--red)}
+.item-row{display:grid;grid-template-columns:2.2fr 1.6fr 1fr 42px;gap:8px;align-items:center;margin-bottom:8px}
+.part-row{display:grid;grid-template-columns:2.1fr .9fr 1fr .8fr 1fr 42px;gap:8px;align-items:center;margin-bottom:8px}
+.item-row input,.part-row input{width:100%;padding:8px 9px;border:1px solid #2e3643;border-radius:7px;background:#0d1015;color:#f9fafb;font-size:13px}
+.subbox{background:#0f1318;border:1px solid #262c36;border-radius:10px;padding:12px;margin:12px 0}
+.subbox-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+
+/* Layout fiel ao PDF (Orçamento e Ordem de Serviço) */
+.pdf-sheet{background:#ffffff;color:#111827;width:210mm;min-height:297mm;margin:14px auto;padding:14mm 15mm;box-shadow:0 14px 40px rgba(0,0,0,.55);font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.38;position:relative}
+.pdf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:10px;border-bottom:2px solid #dc2626}
+.pdf-company{display:flex;gap:12px;align-items:flex-start}
+.pdf-logo-wrap{background:#0d1015;padding:7px 11px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;border:1px solid #262c36}
+.pdf-logo-title{font-size:15px;font-weight:900;font-style:italic;letter-spacing:.8px;color:#fff}
+.pdf-logo-title span{color:#dc2626}
+.pdf-logo-sub{font-size:7px;letter-spacing:1.8px;color:#d1d5db;font-weight:700;text-transform:uppercase}
+.pdf-comp-info{font-size:11px;color:#1f2937;line-height:1.42}
+.pdf-comp-info b{font-size:13px;color:#111827}
+.pdf-contacts{text-align:right;font-size:11px;color:#1f2937;line-height:1.48}
+.pdf-doc-title{margin:14px 0 4px;font-size:20px;font-weight:800;color:#111827}
+.pdf-client{font-size:13px;margin:0 0 12px;color:#111827}
+.pdf-sec-title{font-size:14px;font-weight:800;color:#111827;margin:14px 0 6px;padding-bottom:3px;border-bottom:1px solid #d1d5db}
+.pdf-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-bottom:8px}
+.pdf-info-item{border-bottom:1px solid #e5e7eb;padding:4px 0}
+.pdf-info-item .lbl{font-size:10px;color:#6b7280;display:block;font-weight:700}
+.pdf-info-item .val{font-size:12px;color:#111827;font-weight:600;text-transform:uppercase}
+.pdf-table{width:100%;border-collapse:collapse;margin-top:4px;min-width:0}
+.pdf-table th{background:#f3f4f6;color:#111827;font-size:11px;font-weight:800;text-transform:none;padding:6px 8px;border-bottom:1.5px solid #9ca3af;white-space:normal}
+.pdf-table td{padding:6px 8px;border-bottom:1px solid #e5e7eb;font-size:11.5px;color:#111827;white-space:normal;vertical-align:top}
+.pdf-table td small{display:block;color:#4b5563;font-size:10.5px;margin-top:2px}
+.pdf-totals{width:240px;margin:12px 0 12px auto}
+.pdf-totals div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e5e7eb;font-size:12px}
+.pdf-totals div.grand{border-top:1.5px solid #111827;border-bottom:2px solid #111827;font-size:14px;font-weight:800;padding:6px 0;margin-top:2px}
+.pdf-obs{margin-top:10px;padding:8px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:4px;font-size:11.5px;white-space:pre-line}
+.pdf-date-city{text-align:center;margin:22px 0 28px;font-size:12px;color:#111827}
+.pdf-signs{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:34px;text-align:center;font-size:11.5px}
+.pdf-signs.single{grid-template-columns:1fr;max-width:300px;margin-left:auto;margin-right:auto}
+.pdf-sign-line{border-top:1px solid #111827;padding-top:5px}
+.pdf-footer{margin-top:28px;padding-top:8px;border-top:1px solid #d1d5db;display:flex;justify-content:space-between;font-size:9.5px;color:#4b5563;gap:12px}
+
+@media(max-width:900px){.pdf-sheet{width:100%;min-height:auto;padding:16px}.app{grid-template-columns:1fr}.sidebar{flex-direction:row;overflow:auto;padding:8px}.sidebar .logo-box{display:none}.sidebtn{width:auto;white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.grid,.contact{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.content{padding:16px}}
+@media(max-width:560px){.grid,.contact,.stats{grid-template-columns:1fr}.wrap{padding:14px}.top{padding:12px}.navlinks{gap:4px}.hero{padding:28px 18px}.formgrid,.formgrid3{grid-template-columns:1fr}.item-row,.part-row{grid-template-columns:1fr}.head{padding:0 14px}.content{padding:12px}}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print,.sidebar,.head,.modalbg,#public,#login{display:none!important}
+  .app{display:block!important}
+  .main,.content{padding:0!important;margin:0!important;background:#fff!important;max-width:none!important}
+  .pdf-sheet{width:100%!important;min-height:auto!important;margin:0!important;padding:0!important;box-shadow:none!important}
+}
+</style></head>
+<body>
+
+<!-- SITE PÚBLICO -->
+<div id="public">
+<header class="top">
+  <div id="brandTop"></div>
+  <nav class="navlinks">
+    <button onclick="scrollToId('servicos')">Serviços</button>
+    <button onclick="scrollToId('trabalho')">Como trabalhamos</button>
+    <button onclick="scrollToId('contato')">Contato</button>
+    <button class="btn-adm" onclick="showLogin()">Área administrativa</button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="tag">MECÂNICA GERAL · INJEÇÃO · DIESEL E FLEX</span>
+      <h1>Precisão e força para o seu veículo.</h1>
+      <p>Atendimento especializado com <b id="pubSpecialist">Deividi Luciano Dias Ribeiro</b> (Mecânico Especialista). Diagnóstico avançado, injeção eletrônica e manutenção completa para motores Diesel e Flex.</p>
+      <div class="toolbar">
+        <button onclick="contactWhats()">Fale pelo WhatsApp</button>
+        <button class="secondary" onclick="scrollToId('servicos')">Ver especialidades</button>
+      </div>
+    </div>
+    <div class="visual">
+      <div id="heroLogo"></div>
+      <div style="font-size:13px;color:#d1d5db;margin-top:14px;border-top:1px solid #2a2f3a;padding-top:12px">
+        <b style="color:#fff" id="heroMech">Deividi Luciano Dias Ribeiro</b><br>
+        <span>Mecânico Especialista</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" class="section">
+    <h2>Especialidades Pro Torque</h2>
+    <p class="muted">Serviços técnicos com transparência e precisão.</p>
+    <div class="grid">
+      <article class="card"><h3>Mecânica Geral</h3><p class="muted">Manutenção corretiva e preventiva de motor, câmbio e sistemas mecânicos.</p></article>
+      <article class="card"><h3>Injeção Eletrônica</h3><p class="muted">Diagnóstico computadorizado, sensores, atuadores e ajuste fino de desempenho.</p></article>
+      <article class="card"><h3>Carros Diesel e Flex</h3><p class="muted">Atendimento especializado para utilitários, picapes diesel e veículos flex.</p></article>
+      <article class="card"><h3>Revisão Preventiva</h3><p class="muted">Troca de óleo, filtros, correias e inspeção completa antes de viajar.</p></article>
+      <article class="card"><h3>Suspensão e Direção</h3><p class="muted">Eliminação de folgas, ruídos e alinhamento de estabilidade.</p></article>
+      <article class="card"><h3>Freios e Elétrica</h3><p class="muted">Revisão do sistema de frenagem, bateria, alternador e partida.</p></article>
+    </div>
+  </section>
+
+  <section id="trabalho" class="section">
+    <h2>Conheça nosso trabalho</h2>
+    <p class="muted">Atendimento direto com o especialista e orçamento explicado antes de executar.</p>
+    <div class="grid">
+      <div class="card"><h3>01 · Recepção e Escuta</h3><p class="muted">Registramos o relato do cliente, histórico do veículo e sintomas apresentados.</p></div>
+      <div class="card"><h3>02 · Diagnóstico Técnico</h3><p class="muted">Testes mecânicos e eletrônicos precisos para identificar a causa real.</p></div>
+      <div class="card"><h3>03 · Execução e Entrega</h3><p class="muted">Serviço executado com torque correto e explicação clara na entrega.</p></div>
+    </div>
+  </section>
+
+  <section id="contato" class="section">
+    <h2>Contato e atendimento</h2>
+    <p class="muted">Agende sua avaliação diretamente pelo WhatsApp.</p>
+    <div class="contact">
+      <div class="card"><b>WhatsApp</b><p id="pubPhone">+55 (11) 94758-9559 · +55 (67) 98437-3919</p><button onclick="contactWhats()">Chamar no WhatsApp</button></div>
+      <div class="card"><b>Responsável Técnico</b><p id="pubTech">Deividi Luciano Dias Ribeiro<br><span class="muted">Mecânico Especialista</span></p></div>
+      <div class="card"><b>Horário</b><p id="pubHours">Segunda a sexta, 08h às 18h<br>Sábado, 08h às 12h</p></div>
+    </div>
+    <div class="card" style="margin-top:12px"><b>Endereço / E-mail</b><p id="pubAddress">Rua Jaime de Souza e Silva, 64, Santa Tereza, Parnamirim-RN, CEP 59142-260 · dinny.paes78@gmail.com</p></div>
+  </section>
+</div>
+<footer class="footer">© <span id="year"></span> Pro Torque Mecânica Automotiva · Deividi Luciano Dias Ribeiro.</footer>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="login hidden">
+  <div class="loginbox">
+    <div id="loginLogo"></div>
+    <h1>Acesso administrativo</h1>
+    <p class="muted">Entre para gerenciar a Pro Torque.</p>
+    <form onsubmit="login(event)">
+      <div class="field"><label>Usuário</label><input id="username" required autocomplete="username" value="admin"></div>
+      <div class="field"><label>Senha</label><input id="password" type="password" required autocomplete="current-password" placeholder="Digite sua senha"></div>
+      <button style="width:100%;margin-top:6px">Entrar no painel</button>
+    </form>
+    <p id="loginError" style="color:#f87171;font-size:13px"></p>
+    <button class="secondary" style="width:100%;margin-top:6px" onclick="showPublic()">Voltar ao site</button>
+    <div class="notice">Acesso teste local: usuário <b>admin</b> · senha <b>ProTorque@2026</b>.</div>
+  </div>
+</div>
+
+<!-- PAINEL ADMINISTRATIVO -->
+<div id="admin" class="app hidden">
+  <aside class="sidebar">
+    <div id="sideLogo"></div>
+    <button class="sidebtn active" data-page="dashboard" onclick="page('dashboard')"><span class="ico">▦</span>Visão geral</button>
+    <button class="sidebtn" data-page="budgets" onclick="page('budgets')"><span class="ico">📋</span>Orçamentos</button>
+    <button class="sidebtn" data-page="os" onclick="page('os')"><span class="ico">🚘</span>Ordens de Serviço</button>
+    <button class="sidebtn" data-page="tools" onclick="page('tools')"><span class="ico">🔧</span>Ferramentas</button>
+    <button class="sidebtn" data-page="docs" onclick="page('docs')"><span class="ico">🧾</span>Notas e comprovantes</button>
+    <button class="sidebtn" data-page="finance" onclick="page('finance')"><span class="ico">💰</span>Financeiro</button>
+    <button class="sidebtn" data-page="reports" onclick="page('reports')"><span class="ico">📊</span>Relatórios</button>
+    <button class="sidebtn" data-page="settings" onclick="page('settings')"><span class="ico">⚙️</span>Configurações</button>
+    <div style="height:18px"></div>
+    <button class="sidebtn" onclick="showPublic()"><span class="ico">↗</span>Ver site público</button>
+    <button class="sidebtn" onclick="logout()"><span class="ico">⇥</span>Sair</button>
+  </aside>
+  <main class="main">
+    <header class="head"><b id="pageTitle">Visão geral</b><span class="muted" id="today"></span></header>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<div id="modalroot"></div>
+
+<script>
+const LOGO_SVG = `<svg class="logo-emblem" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ptMetal" x1="0" y1="0" x2="120" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="42%" stop-color="#C4CCD8"/>
+      <stop offset="72%" stop-color="#6E7785"/>
+      <stop offset="100%" stop-color="#E5E7EB"/>
+    </linearGradient>
+    <linearGradient id="ptRed" x1="15" y1="10" x2="105" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="55%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#881313"/>
+    </linearGradient>
+    <linearGradient id="ptDark" x1="0" y1="0" x2="0" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E242E"/>
+      <stop offset="100%" stop-color="#0B0D11"/>
+    </linearGradient>
+  </defs>
+  <!-- Aro / Tacômetro Externo -->
+  <path d="M22 64A42 42 0 1 1 98 64" stroke="url(#ptMetal)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M29 59A34 34 0 1 1 91 59" stroke="url(#ptRed)" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 6"/>
+  <!-- Escudo Interno -->
+  <circle cx="60" cy="43" r="26" fill="url(#ptDark)" stroke="url(#ptMetal)" stroke-width="2.2"/>
+  <!-- Engrenagem / Pistão estilizado -->
+  <path d="M47 51L55 31H65L73 51H66.5L64.6 45.8H55.4L53.5 51H47ZM57.2 40.5H62.8L60 32.8L57.2 40.5Z" fill="url(#ptMetal)"/>
+  <!-- Chave de Torque / Ponteiro Vermelho -->
+  <path d="M36 56L84 26" stroke="url(#ptRed)" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="84" cy="26" r="4.2" fill="#FF5252" stroke="#FFFFFF" stroke-width="1.2"/>
+  <!-- Base metálica -->
+  <path d="M28 67H92L86 74H34L28 67Z" fill="url(#ptMetal)"/>
+  <rect x="44" y="69" width="32" height="3" rx="1.5" fill="url(#ptRed)"/>
+</svg>`;
+
+const KEY = 'protorque_data_v4';
+const defaults = {
+  settings: {
+    name: 'Pro Torque',
+    subtitle: 'Mecânica Automotiva',
+    legalName: '50.879.878 JAYNE FAGUNDES PAES GUTIERREZ',
+    cnpj: '50.879.878/0001-17',
+    specialist: 'Deividi Luciano Dias Ribeiro',
+    role: 'Mecânico Especialista',
+    city: 'Parnamirim',
+    state: 'RN',
+    cep: '59142-260',
+    address: 'Rua Jaime de Souza e Silva, 64, Santa Tereza, Parnamirim-RN, CEP 59142-260',
+    phone: '+55 (11) 94758-9559',
+    phone2: '+55 (67) 98437-3919',
+    whatsapp: '5511947589559',
+    email: 'dinny.paes78@gmail.com',
+    hours: 'Segunda a sexta, 08h às 18h | Sábado, 08h às 12h'
+  },
+  budgets: [
+    {
+      id: 'bud_006',
+      number: '006-2026',
+      date: '2026-09-28',
+      client: 'Adailton',
+      phone: '',
+      brand: 'Chevrolet',
+      model: 'Zafira',
+      plate: 'DDM8H73',
+      color: 'Preta',
+      year: '2001',
+      fuel: 'GASOLINA',
+      defect: 'VÁLVULA EMPENADA',
+      status: 'Aberto',
+      services: [
+        { desc: 'Mão de obra', detail: "Remoção e instalação de cabeçote, substituição da correia dentada e bomba d'água", price: 1200 },
+        { desc: 'Retifica do cabeçote', detail: '', price: 2500 }
+      ],
+      parts: [
+        { desc: 'Óleo', unit: '20w50', unitPrice: 40, qty: 5 },
+        { desc: 'Filtro de óleo', unit: '', unitPrice: 20, qty: 1 },
+        { desc: 'Válvula de admissão', unit: '', unitPrice: 276, qty: 1 },
+        { desc: 'Válvula de escape', unit: '', unitPrice: 322, qty: 1 },
+        { desc: 'Rolamento Tensor', unit: '', unitPrice: 74.75, qty: 1 },
+        { desc: 'Bomba de água', unit: '', unitPrice: 195.50, qty: 1 },
+        { desc: 'Jogo de junta superior', unit: '', unitPrice: 289.80, qty: 1 },
+        { desc: 'Kit correia dentada', unit: '', unitPrice: 451.95, qty: 1 },
+        { desc: 'Correia dentada', unit: '', unitPrice: 68, qty: 1 },
+        { desc: 'Mangueira de água inf. Do coletor', unit: '', unitPrice: 168, qty: 1 }
+      ],
+      paymentMethods: 'Boleto, transferência bancária, dinheiro, cartão de crédito, cartão de débito ou pix.',
+      notes: ''
+    }
+  ],
+  orders: [
+    {
+      id: 'os_007',
+      number: '007-2026',
+      date: '2026-10-10',
+      client: 'Wagner Camilo',
+      phone: '',
+      brand: 'MITSUBISHI',
+      model: 'L200 OUTDOOR 4X4',
+      plate: 'MOL6D98',
+      color: 'VERDE',
+      year: '2007',
+      fuel: 'DIESEL',
+      defect: 'JUNTA DO CABEÇOTE QUEIMADA E TURBINA DANIFICADA',
+      status: 'Concluída',
+      services: [
+        { desc: 'Retifica com solda', detail: '', price: 680 },
+        { desc: 'Mão de obra', detail: 'Remoção e instalação do turbo compressor e cabeçote', price: 1500 },
+        { desc: 'Serviço de guincho', detail: '', price: 0 }
+      ],
+      parts: [
+        { desc: 'Jogo de junta', unit: '', unitPrice: 589.90, qty: 1 },
+        { desc: 'Vela aquecedora', unit: '', unitPrice: 68, qty: 4 },
+        { desc: 'Parafuso do cabeçote', unit: '', unitPrice: 40, qty: 1 },
+        { desc: 'Sensor de temperatura', unit: '', unitPrice: 72, qty: 1 },
+        { desc: 'Tubo de refrigeração da turbina', unit: '', unitPrice: 238, qty: 1 },
+        { desc: 'Óleo de motor', unit: '', unitPrice: 48, qty: 4 },
+        { desc: 'Vareta de óleo', unit: '', unitPrice: 63, qty: 1 },
+        { desc: 'Diesel S-10', unit: '7.470 L', unitPrice: 55.95, qty: 1 }
+      ],
+      paymentMethods: 'Transferência bancária, dinheiro, cartão de crédito, cartão de débito, pix, picpay ou link de pagamento.',
+      notes: 'OBS: TURBINA COM DESGASTE PREMATURO, CLIENTE OPTOU POR NÃO SUBSTITUIR, FOI FEITA A TROCA DO ROTOR. PEÇA FORNECIDA PELO PROPRIETÁRIO'
+    }
+  ],
+  tools: [],
+  docs: [],
+  moves: []
+};
+
+let db = load(), financePeriod = 'all';
+
+function logoHTML(large=false){
+  const w = large ? 175 : 58;
+  const svgSized = LOGO_SVG.replace('<svg ', `<svg style="width:${w}px;height:auto" `);
+  return `<div class="logo-box" style="${large?'flex-direction:column;gap:8px;justify-content:center':'gap:10px'}">
+    ${svgSized}
+    <div class="logo-text" style="${large?'align-items:center':''}">
+      <div class="logo-title-metal" style="${large?'font-size:32px;letter-spacing:2px':''}"><span class="pro">PRO</span><span class="torque">TORQUE</span></div>
+      <div class="logo-tagline-row" style="${large?'width:100%;max-width:290px':''}"><span style="${large?'font-size:11px;letter-spacing:3.2px':''}">MECÂNICA AUTOMOTIVA</span></div>
+    </div>
+  </div>`;
+}
+
+function pdfLogoHTML(){
+  const svgSized = LOGO_SVG.replace('<svg ', '<svg style="width:46px;height:auto" ');
+  return `<div class="pdf-logo-wrap">
+    ${svgSized}
+    <div>
+      <div class="pdf-logo-title">PRO <span>TORQUE</span></div>
+      <div class="pdf-logo-sub">MECÂNICA AUTOMOTIVA</div>
+    </div>
+  </div>`;
+}
+
+function load(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(!raw) return structuredClone(defaults);
+    return {
+      ...defaults,
+      ...raw,
+      settings: {...defaults.settings, ...(raw.settings || {})},
+      budgets: Array.isArray(raw.budgets) ? raw.budgets : [],
+      orders: Array.isArray(raw.orders) ? raw.orders : [],
+      tools: Array.isArray(raw.tools) ? raw.tools : [],
+      docs: Array.isArray(raw.docs) ? raw.docs : [],
+      moves: Array.isArray(raw.moves) ? raw.moves : []
+    };
+  }catch(e){ return structuredClone(defaults); }
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(db)); syncPublic(); }
+function money(v){ return Number(v || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'}); }
+function dateBR(v){ if(!v) return '—'; return new Date(v + 'T12:00:00').toLocaleDateString('pt-BR'); }
+function today(){ return new Date().toISOString().slice(0,10); }
+function currentMonth(){ return today().slice(0,7); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function calcTotals(doc){
+  const servTotal = (doc.services || []).reduce((a, s) => a + (+s.price || 0), 0);
+  const partsTotal = (doc.parts || []).reduce((a, p) => a + ((+p.unitPrice || 0) * (+p.qty || 1)), 0);
+  return { servTotal, partsTotal, grandTotal: servTotal + partsTotal };
+}
+
+function showLogin(){ document.getElementById('public').classList.add('hidden'); document.getElementById('admin').classList.add('hidden'); document.getElementById('login').classList.remove('hidden'); }
+function showPublic(){ document.getElementById('public').classList.remove('hidden'); document.getElementById('login').classList.add('hidden'); document.getElementById('admin').classList.add('hidden'); }
+function login(e){
+  e.preventDefault();
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value;
+  const error = document.getElementById('loginError');
+  if(user === 'admin' && pass === 'ProTorque@2026'){
+    sessionStorage.setItem('protorque_auth', '1');
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('admin').classList.remove('hidden');
+    error.textContent = '';
+    page('dashboard');
+  }else{
+    error.textContent = 'Usuário ou senha inválidos.';
+  }
+}
+function logout(){ sessionStorage.removeItem('protorque_auth'); showPublic(); }
+function contactWhats(){ let n = db.settings.whatsapp.replace(/\D/g,''); window.open('https://wa.me/' + n, '_blank'); }
+function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+function syncPublic(){
+  let s = db.settings;
+  document.getElementById('brandTop').innerHTML = logoHTML(false);
+  document.getElementById('heroLogo').innerHTML = logoHTML(true);
+  document.getElementById('loginLogo').innerHTML = logoHTML(false);
+  document.getElementById('sideLogo').innerHTML = logoHTML(false);
+  document.getElementById('pubPhone').textContent = s.phone2 ? `${s.phone} · ${s.phone2}` : s.phone;
+  document.getElementById('pubSpecialist').textContent = s.specialist;
+  document.getElementById('heroMech').textContent = s.specialist;
+  document.getElementById('pubTech').innerHTML = `${esc(s.specialist)}<br><span class="muted">${esc(s.role)}</span>`;
+  document.getElementById('pubHours').textContent = s.hours;
+  document.getElementById('pubAddress').textContent = `${s.address} · ${s.email}`;
+  document.getElementById('year').textContent = new Date().getFullYear();
+}
+
+function page(p){
+  document.querySelectorAll('.sidebtn[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  let names = {
+    dashboard:'Visão geral',
+    budgets:'Orçamentos',
+    os:'Ordens de Serviço',
+    tools:'Ferramentas',
+    docs:'Notas e comprovantes',
+    finance:'Financeiro',
+    reports:'Relatórios',
+    settings:'Configurações'
+  };
+  document.getElementById('pageTitle').textContent = names[p];
+  ({dashboard:dashboard, budgets:budgetsPage, os:osPage, tools:toolsPage, docs:docsPage, finance:financePage, reports:reportsPage, settings:settingsPage}[p])();
+}
+
+function stat(label,value,hint){ return `<div class="stat"><div class="label">${label}</div><div class="value">${value}</div><div class="hint">${hint||''}</div></div>`; }
+function statusBadge(s){
+  let ok = ['Disponível','Pago','Concluída','Entregue','Aprovado'].includes(s);
+  let warn = ['Em uso','Pendente','Em andamento','Aguardando peça','Aberto'].includes(s);
+  let c = ok ? 'ok' : warn ? 'warn' : 'bad';
+  return `<span class="status ${c}">${esc(s)}</span>`;
+}
+
+/* VISÃO GERAL */
+function dashboard(){
+  let inc = db.moves.filter(x=>x.type==='Entrada'&&x.status==='Pago').reduce((a,x)=>a+ +x.value,0),
+      out = db.moves.filter(x=>x.type==='Saída'&&x.status==='Pago').reduce((a,x)=>a+ +x.value,0),
+      openOS = db.orders.filter(x=>!['Concluída','Entregue','Cancelada'].includes(x.status)).length,
+      openBud = db.budgets.filter(x=>x.status==='Aberto').length;
+
+  document.getElementById('content').innerHTML = `<div class="pagehead">
+    <div><h1>Painel Administrativo · Pro Torque</h1><span class="muted">Responsável técnico: ${esc(db.settings.specialist)}</span></div>
+    <div class="toolbar" style="margin:0">
+      <button onclick="openServiceDocForm('budget')">＋ Novo Orçamento (PDF)</button>
+      <button onclick="openServiceDocForm('os')">＋ Nova Ordem de Serviço (PDF)</button>
+      <button class="secondary" onclick="openMove()">＋ Lançamento</button>
+    </div>
+  </div>
+  <div class="stats">
+    ${stat('Orçamentos', db.budgets.length, `${openBud} em aberto`)}
+    ${stat('Ordens de Serviço', db.orders.length, `${openOS} em andamento`)}
+    ${stat('Entradas pagas', money(inc), 'Receita confirmada')}
+    ${stat('Saldo acumulado', money(inc-out), `Saídas: ${money(out)}`)}
+  </div>
+  <div class="two">
+    <div class="panel"><h3>Últimos Orçamentos</h3>${db.budgets.slice(-5).reverse().map(b=>{
+      const t = calcTotals(b);
+      return `<div class="docline"><span><b>Orçamento ${esc(b.number)}</b> · ${esc(b.brand)} ${esc(b.model)} (${esc(b.plate)})<br><small class="muted">${esc(b.client)} · ${dateBR(b.date)}</small></span><div style="text-align:right">${statusBadge(b.status)}<br><b>${money(t.grandTotal)}</b> · <button class="small secondary" onclick="viewServiceDoc('budget','${b.id}')">Ver PDF</button></div></div>`;
+    }).join('')||'<div class="empty">Nenhum orçamento cadastrado.</div>'}</div>
+    <div class="panel"><h3>Últimas Ordens de Serviço</h3>${db.orders.slice(-5).reverse().map(o=>{
+      const t = calcTotals(o);
+      return `<div class="docline"><span><b>OS ${esc(o.number)}</b> · ${esc(o.brand)} ${esc(o.model)} (${esc(o.plate)})<br><small class="muted">${esc(o.client)} · ${dateBR(o.date)}</small></span><div style="text-align:right">${statusBadge(o.status)}<br><b>${money(t.grandTotal)}</b> · <button class="small secondary" onclick="viewServiceDoc('os','${o.id}')">Ver PDF</button></div></div>`;
+    }).join('')||'<div class="empty">Nenhuma OS cadastrada.</div>'}</div>
+  </div>`;
+}
+
+/* ORÇAMENTOS */
+function budgetsPage(){
+  document.getElementById('content').innerHTML = `<div class="pagehead">
+    <div><h1>Orçamentos</h1><span class="muted">Preencha os dados do cliente, veículo, serviços e peças para gerar o PDF no padrão Pro Torque.</span></div>
+    <button onclick="openServiceDocForm('budget')">＋ Novo Orçamento</button>
+  </div>
+  <div class="toolbar">
+    <input placeholder="Buscar cliente, placa, veículo ou número..." oninput="filterTable('budTable',this.value)">
+    <select onchange="filterStatus('budTable',this.value)">
+      <option value="">Todos os status</option>
+      <option>Aberto</option>
+      <option>Aprovado</option>
+      <option>Recusado</option>
+    </select>
+  </div>
+  <div class="tablewrap"><table id="budTable"><thead><tr><th>Nº Orçamento</th><th>Cliente</th><th>Veículo / Placa</th><th>Defeito</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+  ${db.budgets.slice().reverse().map(b=>{
+    const t = calcTotals(b);
+    return `<tr data-status="${esc(b.status)}">
+      <td><b>${esc(b.number)}</b><br><small class="muted">${dateBR(b.date)}</small></td>
+      <td><b>${esc(b.client)}</b></td>
+      <td>${esc(b.brand)} ${esc(b.model)}<br><small class="muted">${esc(b.plate)} · ${esc(b.year)} · ${esc(b.fuel)}</small></td>
+      <td>${esc(b.defect)}</td>
+      <td><b>${money(t.grandTotal)}</b></td>
+      <td>${statusBadge(b.status)}</td>
+      <td>
+        <button class="small" onclick="viewServiceDoc('budget','${b.id}')">Visualizar / PDF</button>
+        <button class="small success" onclick="convertBudgetToOS('${b.id}')">Virar OS</button>
+        <button class="small secondary" onclick="openServiceDocForm('budget','${b.id}')">Editar</button>
+        <button class="small danger" onclick="delServiceDoc('budget','${b.id}')">Excluir</button>
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="7" class="empty">Nenhum orçamento cadastrado.</td></tr>'}
+  </tbody></table></div>`;
+}
+
+/* ORDENS DE SERVIÇO */
+function osPage(){
+  document.getElementById('content').innerHTML = `<div class="pagehead">
+    <div><h1>Ordens de Serviço (OS)</h1><span class="muted">Preencha os dados para gerar e imprimir o PDF oficial da Ordem de Serviço.</span></div>
+    <button onclick="openServiceDocForm('os')">＋ Nova Ordem de Serviço</button>
+  </div>
+  <div class="toolbar">
+    <input placeholder="Buscar cliente, placa, veículo ou número..." oninput="filterTable('osTable',this.value)">
+    <select onchange="filterStatus('osTable',this.value)">
+      <option value="">Todos os status</option>
+      <option>Aberta</option>
+      <option>Em andamento</option>
+      <option>Aguardando peça</option>
+      <option>Concluída</option>
+      <option>Entregue</option>
+    </select>
+  </div>
+  <div class="tablewrap"><table id="osTable"><thead><tr><th>Nº OS</th><th>Cliente</th><th>Veículo / Placa</th><th>Defeito</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+  ${db.orders.slice().reverse().map(o=>{
+    const t = calcTotals(o);
+    return `<tr data-status="${esc(o.status)}">
+      <td><b>${esc(o.number)}</b><br><small class="muted">${dateBR(o.date)}</small></td>
+      <td><b>${esc(o.client)}</b></td>
+      <td>${esc(o.brand)} ${esc(o.model)}<br><small class="muted">${esc(o.plate)} · ${esc(o.year)} · ${esc(o.fuel)}</small></td>
+      <td>${esc(o.defect)}</td>
+      <td><b>${money(t.grandTotal)}</b></td>
+      <td>${statusBadge(o.status)}</td>
+      <td>
+        <button class="small" onclick="viewServiceDoc('os','${o.id}')">Visualizar / PDF</button>
+        ${o.status!=='Concluída'&&o.status!=='Entregue'?`<button class="small success" onclick="finishOS('${o.id}')">Concluir + Caixa</button> `:''}
+        <button class="small secondary" onclick="openServiceDocForm('os','${o.id}')">Editar</button>
+        <button class="small danger" onclick="delServiceDoc('os','${o.id}')">Excluir</button>
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="7" class="empty">Nenhuma Ordem de Serviço cadastrada.</td></tr>'}
+  </tbody></table></div>`;
+}
+
+function nextDocNumber(list){
+  const yr = new Date().getFullYear();
+  let maxN = 0;
+  list.forEach(item => {
+    const m = String(item.number||'').match(/^(\d+)/);
+    if(m) maxN = Math.max(maxN, parseInt(m[1], 10));
+  });
+  return String(maxN + 1).padStart(3, '0') + '-' + yr;
+}
+
+/* FORMULÁRIO COMPLETO DE ORÇAMENTO E ORDEM DE SERVIÇO */
+function openServiceDocForm(kind, id=null){
+  const list = kind === 'budget' ? db.budgets : db.orders;
+  const item = id ? structuredClone(list.find(x => x.id === id)) : {
+    number: nextDocNumber(list),
+    date: today(),
+    client: '',
+    phone: '',
+    brand: '',
+    model: '',
+    plate: '',
+    color: '',
+    year: '',
+    fuel: 'FLEX',
+    defect: '',
+    status: kind === 'budget' ? 'Aberto' : 'Aberta',
+    services: [{ desc: 'Mão de obra', detail: '', price: 0 }],
+    parts: [],
+    paymentMethods: kind === 'budget'
+      ? 'Boleto, transferência bancária, dinheiro, cartão de crédito, cartão de débito ou pix.'
+      : 'Transferência bancária, dinheiro, cartão de crédito, cartão de débito, pix, picpay ou link de pagamento.',
+    notes: ''
+  };
+
+  const titleLabel = kind === 'budget' ? 'Orçamento' : 'Ordem de Serviço';
+  const statusOpts = kind === 'budget' ? 'Aberto|Aprovado|Recusado' : 'Aberta|Em andamento|Aguardando peça|Concluída|Entregue';
+
+  modal(`<h2>${id ? 'Editar' : 'Novo'} ${titleLabel}</h2>
+  <form id="sdForm">
+    <div class="formgrid3">
+      ${field('Número do documento', 'number', item.number)}
+      ${field('Data', 'date', item.date, 'date')}
+      ${field('Status', 'status', item.status, 'select', statusOpts)}
+    </div>
+    <div class="formgrid">
+      ${field('Cliente', 'client', item.client)}
+      ${field('Telefone / WhatsApp do cliente', 'phone', item.phone || '', 'text', '', false)}
+    </div>
+    <div class="formgrid3">
+      ${field('Marca', 'brand', item.brand)}
+      ${field('Modelo', 'model', item.model)}
+      ${field('Placa do veículo', 'plate', item.plate)}
+      ${field('Cor', 'color', item.color)}
+      ${field('Ano', 'year', item.year)}
+      ${field('Combustível', 'fuel', item.fuel, 'select', 'GASOLINA|DIESEL|FLEX|ETANOL|ELÉTRICO / HÍBRIDO')}
+    </div>
+    ${field('Defeito relatado / diagnóstico', 'defect', item.defect)}
+
+    <div class="subbox">
+      <div class="subbox-head">
+        <b>Serviços</b>
+        <button type="button" class="small secondary" onclick="addServiceRow()">＋ Adicionar serviço</button>
+      </div>
+      <div style="display:grid;grid-template-columns:2.2fr 1.6fr 1fr 42px;gap:8px;font-size:11px;color:#9ca3af;margin-bottom:4px">
+        <span>Descrição do serviço</span><span>Detalhe / subtítulo (opcional)</span><span>Preço (R$)</span><span></span>
+      </div>
+      <div id="servRows"></div>
+    </div>
+
+    <div class="subbox">
+      <div class="subbox-head">
+        <b>Peças</b>
+        <button type="button" class="small secondary" onclick="addPartRow()">＋ Adicionar peça</button>
+      </div>
+      <div style="display:grid;grid-template-columns:2.1fr .9fr 1fr .8fr 1fr 42px;gap:8px;font-size:11px;color:#9ca3af;margin-bottom:4px">
+        <span>Descrição da peça</span><span>Unidade / espec.</span><span>Preço unit. (R$)</span><span>Qtd.</span><span>Subtotal</span><span></span>
+      </div>
+      <div id="partRows"></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:18px;padding:10px 14px;background:#0f1318;border:1px solid #262c36;border-radius:10px;margin:10px 0">
+      <span>Serviços: <b id="liveServTotal">R$ 0,00</b></span>
+      <span>Peças: <b id="livePartTotal">R$ 0,00</b></span>
+      <span style="color:#f87171;font-size:15px">Total Geral: <b id="liveGrandTotal">R$ 0,00</b></span>
+    </div>
+
+    ${field('Meios de pagamento', 'paymentMethods', item.paymentMethods)}
+    ${field('Informações adicionais / Observações (OBS)', 'notes', item.notes || '', 'textarea', '', false)}
+
+    <div class="modalactions">
+      <button type="button" class="secondary" onclick="closeModal()">Cancelar</button>
+      <button type="submit">Salvar e Visualizar PDF</button>
+    </div>
+  </form>`);
+
+  (item.services || []).forEach(s => addServiceRow(s));
+  (item.parts || []).forEach(p => addPartRow(p));
+  recalcFormTotals();
+
+  document.getElementById('sdForm').onsubmit = e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target));
+    const services = [...document.querySelectorAll('#servRows .item-row')].map(r => ({
+      desc: r.querySelector('.s-desc').value.trim(),
+      detail: r.querySelector('.s-detail').value.trim(),
+      price: parseFloat(r.querySelector('.s-price').value) || 0
+    })).filter(s => s.desc);
+
+    const parts = [...document.querySelectorAll('#partRows .part-row')].map(r => ({
+      desc: r.querySelector('.p-desc').value.trim(),
+      unit: r.querySelector('.p-unit').value.trim(),
+      unitPrice: parseFloat(r.querySelector('.p-price').value) || 0,
+      qty: parseFloat(r.querySelector('.p-qty').value) || 1
+    })).filter(p => p.desc);
+
+    const savedObj = {
+      id: id || uid(),
+      number: fd.number.trim(),
+      date: fd.date,
+      status: fd.status,
+      client: fd.client.trim(),
+      phone: fd.phone.trim(),
+      brand: fd.brand.trim(),
+      model: fd.model.trim(),
+      plate: fd.plate.trim().toUpperCase(),
+      color: fd.color.trim(),
+      year: fd.year.trim(),
+      fuel: fd.fuel.trim(),
+      defect: fd.defect.trim(),
+      services,
+      parts,
+      paymentMethods: fd.paymentMethods.trim(),
+      notes: fd.notes.trim()
+    };
+
+    if(id){
+      const idx = list.findIndex(x => x.id === id);
+      list[idx] = savedObj;
+    }else{
+      list.push(savedObj);
+    }
+    save();
+    closeModal();
+    viewServiceDoc(kind, savedObj.id);
+  };
+}
+
+function addServiceRow(s={desc:'', detail:'', price:0}){
+  const div = document.createElement('div');
+  div.className = 'item-row';
+  div.innerHTML = `
+    <input class="s-desc" placeholder="Ex: Mão de obra" value="${esc(s.desc)}">
+    <input class="s-detail" placeholder="Ex: Remoção de cabeçote..." value="${esc(s.detail||'')}">
+    <input class="s-price" type="number" step="0.01" value="${s.price}" oninput="recalcFormTotals()">
+    <button type="button" class="small danger" onclick="this.parentElement.remove();recalcFormTotals()">✕</button>
+  `;
+  document.getElementById('servRows').appendChild(div);
+}
+
+function addPartRow(p={desc:'', unit:'', unitPrice:0, qty:1}){
+  const div = document.createElement('div');
+  div.className = 'part-row';
+  div.innerHTML = `
+    <input class="p-desc" placeholder="Ex: Óleo de motor" value="${esc(p.desc)}">
+    <input class="p-unit" placeholder="Ex: 20w50 / L" value="${esc(p.unit||'')}">
+    <input class="p-price" type="number" step="0.01" value="${p.unitPrice}" oninput="recalcFormTotals()">
+    <input class="p-qty" type="number" step="0.01" value="${p.qty||1}" oninput="recalcFormTotals()">
+    <input class="p-sub" readonly value="${money((+p.unitPrice||0)*(+p.qty||1))}" style="background:#161b22;color:#9ca3af">
+    <button type="button" class="small danger" onclick="this.parentElement.remove();recalcFormTotals()">✕</button>
+  `;
+  document.getElementById('partRows').appendChild(div);
+}
+
+function recalcFormTotals(){
+  let sTot = 0, pTot = 0;
+  document.querySelectorAll('#servRows .item-row').forEach(r => {
+    sTot += parseFloat(r.querySelector('.s-price').value) || 0;
+  });
+  document.querySelectorAll('#partRows .part-row').forEach(r => {
+    const up = parseFloat(r.querySelector('.p-price').value) || 0;
+    const q = parseFloat(r.querySelector('.p-qty').value) || 1;
+    const sub = up * q;
+    r.querySelector('.p-sub').value = money(sub);
+    pTot += sub;
+  });
+  if(document.getElementById('liveServTotal')){
+    document.getElementById('liveServTotal').textContent = money(sTot);
+    document.getElementById('livePartTotal').textContent = money(pTot);
+    document.getElementById('liveGrandTotal').textContent = money(sTot + pTot);
+  }
+}
+
+/* VISUALIZAÇÃO E GERAÇÃO DO PDF EXATAMENTE IGUAL AOS DOCUMENTOS ENVIADOS */
+function viewServiceDoc(kind, id){
+  const list = kind === 'budget' ? db.budgets : db.orders;
+  const doc = list.find(x => x.id === id);
+  if(!doc) return;
+  const s = db.settings;
+  const totals = calcTotals(doc);
+  const titleText = kind === 'budget' ? `Orçamento ${esc(doc.number)}` : `Ordem de serviço ${esc(doc.number)}`;
+  const backFn = kind === 'budget' ? "page('budgets')" : "page('os')";
+
+  const servRowsHTML = (doc.services || []).map(sv => `
+    <tr>
+      <td><b>${esc(sv.desc)}</b>${sv.detail ? `<small>${esc(sv.detail)}</small>` : ''}</td>
+      <td style="text-align:right;width:120px">${money(sv.price)}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="2" style="color:#6b7280">Nenhum serviço lançado.</td></tr>';
+
+  const partRowsHTML = (doc.parts || []).map(pt => {
+    const q = +pt.qty || 1;
+    const sub = (+pt.unitPrice || 0) * q;
+    return `
+      <tr>
+        <td>${esc(pt.desc)}${pt.unit ? `<small>${esc(pt.unit)}</small>` : ''}</td>
+        <td style="text-align:center;width:70px">${esc(pt.unit || '-')}</td>
+        <td style="text-align:right;width:105px">${money(pt.unitPrice)}</td>
+        <td style="text-align:center;width:55px">${q}</td>
+        <td style="text-align:right;width:110px">${money(sub)}</td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="5" style="color:#6b7280">Nenhuma peça lançada.</td></tr>';
+
+  const obsHTML = doc.notes ? `
+    <div class="pdf-sec-title">Informações adicionais</div>
+    <div class="pdf-obs">${esc(doc.notes)}</div>
+  ` : '';
+
+  const signHTML = kind === 'budget' ? `
+    <div class="pdf-signs single">
+      <div class="pdf-sign-line"><b>Pro Torque</b><br>${esc(s.specialist)}</div>
+    </div>
+  ` : `
+    <div class="pdf-signs">
+      <div class="pdf-sign-line"><b>Pro Torque</b><br>${esc(s.specialist)}</div>
+      <div class="pdf-sign-line"><b>${esc(doc.client)}</b><br>Cliente / Proprietário</div>
+    </div>
+  `;
+
+  document.getElementById('content').innerHTML = `
+    <div class="pagehead no-print">
+      <div><h1>${titleText}</h1><span class="muted">Visualização pronta para salvar em PDF ou imprimir (A4)</span></div>
+      <div class="toolbar" style="margin:0">
+        <button onclick="window.print()">Salvar PDF / Imprimir</button>
+        <button class="secondary" onclick="openServiceDocForm('${kind}','${doc.id}')">Editar dados</button>
+        <button class="secondary" onclick="${backFn}">Voltar</button>
+      </div>
+    </div>
+
+    <div class="pdf-sheet">
+      <div class="pdf-top">
+        <div class="pdf-company">
+          ${pdfLogoHTML()}
+          <div class="pdf-comp-info">
+            <b>${esc(s.name)}</b><br>
+            ${esc(s.legalName)}<br>
+            CNPJ: ${esc(s.cnpj)}<br>
+            ${esc(s.address)}
+          </div>
+        </div>
+        <div class="pdf-contacts">
+          <b>Data: ${dateBR(doc.date)}</b><br>
+          ${esc(s.email)}<br>
+          ${esc(s.phone)}<br>
+          ${s.phone2 ? esc(s.phone2) : ''}
+        </div>
+      </div>
+
+      <div class="pdf-doc-title">${titleText}</div>
+      <div class="pdf-client"><b>Cliente:</b> ${esc(doc.client)}${doc.phone ? ` · <span style="color:#4b5563">${esc(doc.phone)}</span>` : ''}</div>
+
+      <div class="pdf-sec-title">Informações básicas</div>
+      <div class="pdf-info-grid">
+        <div class="pdf-info-item"><span class="lbl">Marca</span><span class="val">${esc(doc.brand || '—')}</span></div>
+        <div class="pdf-info-item"><span class="lbl">Modelo</span><span class="val">${esc(doc.model || '—')}</span></div>
+        <div class="pdf-info-item"><span class="lbl">Placa do veículo</span><span class="val">${esc(doc.plate || '—')}</span></div>
+        <div class="pdf-info-item"><span class="lbl">Cor</span><span class="val">${esc(doc.color || '—')}</span></div>
+        <div class="pdf-info-item"><span class="lbl">Ano</span><span class="val">${esc(doc.year || '—')}</span></div>
+        <div class="pdf-info-item"><span class="lbl">Combustível</span><span class="val">${esc(doc.fuel || '—')}</span></div>
+        <div class="pdf-info-item" style="grid-column:1/-1"><span class="lbl">Defeito</span><span class="val">${esc(doc.defect || '—')}</span></div>
+      </div>
+
+      <div class="pdf-sec-title">Serviços</div>
+      <table class="pdf-table">
+        <thead><tr><th>Descrição</th><th style="text-align:right">Preço</th></tr></thead>
+        <tbody>${servRowsHTML}</tbody>
+      </table>
+
+      <div class="pdf-sec-title">Peças</div>
+      <table class="pdf-table">
+        <thead><tr><th>Descrição</th><th style="text-align:center">Unidade</th><th style="text-align:right">Preço unitário</th><th style="text-align:center">Qtd.</th><th style="text-align:right">Preço</th></tr></thead>
+        <tbody>${partRowsHTML}</tbody>
+      </table>
+
+      <div class="pdf-totals">
+        <div><span>Serviços</span><b>${money(totals.servTotal)}</b></div>
+        <div><span>Peças</span><b>${money(totals.partsTotal)}</b></div>
+        <div class="grand"><span>Total</span><span>${money(totals.grandTotal)}</span></div>
+      </div>
+
+      <div class="pdf-sec-title">Pagamento</div>
+      <div style="font-size:11.5px;color:#111827"><b>Meios de pagamento</b><br>${esc(doc.paymentMethods)}</div>
+
+      ${obsHTML}
+
+      <div class="pdf-date-city">${esc(s.city || 'Parnamirim')}, ${dateBR(doc.date)}</div>
+
+      ${signHTML}
+
+      <div class="pdf-footer">
+        <div>${esc(s.legalName)} · CNPJ: ${esc(s.cnpj)}<br>${esc(s.address)}</div>
+        <div style="text-align:right">${esc(s.email)}<br>${esc(s.phone)} ${s.phone2 ? '· ' + esc(s.phone2) : ''}</div>
+      </div>
+    </div>
+  `;
+}
+
+function convertBudgetToOS(id){
+  const b = db.budgets.find(x => x.id === id);
+  if(!b) return;
+  b.status = 'Aprovado';
+  const newOS = {
+    ...structuredClone(b),
+    id: uid(),
+    number: nextDocNumber(db.orders),
+    date: today(),
+    status: 'Aberta',
+    paymentMethods: 'Transferência bancária, dinheiro, cartão de crédito, cartão de débito, pix, picpay ou link de pagamento.'
+  };
+  db.orders.push(newOS);
+  save();
+  alert(`Orçamento ${b.number} aprovado e convertido na Ordem de Serviço ${newOS.number}!`);
+  viewServiceDoc('os', newOS.id);
+}
+
+function finishOS(id){
+  const o = db.orders.find(x => x.id === id);
+  if(!o) return;
+  o.status = 'Concluída';
+  const t = calcTotals(o);
+  if(t.grandTotal > 0 && confirm(`OS ${o.number} concluída! Lançar ${money(t.grandTotal)} como Entrada Paga no Financeiro?`)){
+    db.moves.push({id:uid(), type:'Entrada', description:`OS ${o.number} · ${o.brand} ${o.model} (${o.client})`, value:t.grandTotal, date:today(), status:'Pago', category:'Serviços', method:'Pix'});
+  }
+  save(); osPage();
+}
+
+function delServiceDoc(kind, id){
+  if(!confirm('Excluir este registro?')) return;
+  if(kind === 'budget') db.budgets = db.budgets.filter(x => x.id !== id);
+  else db.orders = db.orders.filter(x => x.id !== id);
+  save();
+  kind === 'budget' ? budgetsPage() : osPage();
+}
+
+/* FERRAMENTAS */
+function toolsPage(){
+  document.getElementById('content').innerHTML=`<div class="pagehead"><div><h1>Ferramentas</h1><span class="muted">Patrimônio, conservação e alocação interna.</span></div><button onclick="openTool()">＋ Cadastrar ferramenta</button></div>
+  <div class="toolbar"><input id="toolSearch" placeholder="Buscar por nome, código ou responsável..." oninput="filterTable('toolTable',this.value)"><select id="toolStatus" onchange="filterStatus('toolTable',this.value)"><option value="">Todos os status</option><option>Disponível</option><option>Em uso</option><option>Manutenção</option></select></div>
+  <div class="tablewrap"><table id="toolTable"><thead><tr><th>Ferramenta / Código</th><th>Categoria</th><th>Conservação</th><th>Valor</th><th>Status</th><th>Responsável</th><th>Ações</th></tr></thead><tbody>${db.tools.map(t=>`<tr data-status="${esc(t.status)}"><td><b>${esc(t.name)}</b><br><small class="muted">${esc(t.code)}</small></td><td>${esc(t.category)}</td><td>${esc(t.condition)}</td><td>${money(t.value)}</td><td>${statusBadge(t.status)}</td><td>${esc(t.responsible||'—')}</td><td>${t.status!=='Disponível'?`<button class="small success" onclick="setToolStatus('${t.id}','Disponível')">Devolver</button> `:''}<button class="small secondary" onclick="editTool('${t.id}')">Editar</button> <button class="small danger" onclick="delTool('${t.id}')">Excluir</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Cadastre a primeira ferramenta.</td></tr>'}</tbody></table></div>`;
+}
+function setToolStatus(id,nextStatus){const t=db.tools.find(x=>x.id===id);if(!t)return;t.status=nextStatus;if(nextStatus==='Disponível')t.responsible='';save();toolsPage()}
+function openTool(t={}){modal(`<h2>${t.id?'Editar':'Cadastrar'} ferramenta</h2><form id="toolForm"><div class="formgrid">${field('Nome','name',t.name)}${field('Código / patrimônio','code',t.code)}${field('Categoria','category',t.category,'select','Chave de torque|Scanner automotivo|Elevador|Ferramenta pneumática|Ferramenta manual|Elétrica|Outros')}${field('Estado de conservação','condition',t.condition,'select','Novo|Ótimo|Bom|Regular|Danificado')}${field('Custo / valor (R$)','value',t.value,'number')}${field('Status','status',t.status||'Disponível','select','Disponível|Em uso|Manutenção')}${field('Responsável / mecânico','responsible',t.responsible,'text','',false)}</div><div class="modalactions"><button type="button" class="secondary" onclick="closeModal()">Cancelar</button><button>Salvar ferramenta</button></div></form>`);document.getElementById('toolForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(t.id)Object.assign(t,d);else db.tools.push({id:uid(),...d});save();closeModal();toolsPage()}}
+function editTool(id){openTool(db.tools.find(t=>t.id===id))}
+function delTool(id){if(confirm('Excluir esta ferramenta do cadastro?')){db.tools=db.tools.filter(t=>t.id!==id);save();toolsPage()}}
+
+/* NOTAS E COMPROVANTES */
+function docsPage(){
+  document.getElementById('content').innerHTML=`<div class="pagehead"><div><h1>Notas e comprovantes</h1><span class="muted">Registre retiradas, devoluções, compra, venda, locação e uso de ferramentas.</span></div><button onclick="newDoc()">＋ Emitir documento</button></div>
+  <div class="toolbar"><input placeholder="Buscar número, pessoa ou tipo..." oninput="filterTable('docsTable',this.value)"><select onchange="filterStatus('docsTable',this.value)"><option value="">Todos os tipos</option><option>Retirada / empréstimo</option><option>Devolução</option><option>Compra</option><option>Venda</option><option>Locação</option><option>Uso / serviço</option></select></div>
+  <div class="tablewrap"><table id="docsTable"><thead><tr><th>Número</th><th>Tipo</th><th>Responsável / cliente</th><th>Data</th><th>Total</th><th>Ações</th></tr></thead><tbody>${db.docs.slice().reverse().map(d=>`<tr data-status="${esc(d.kind)}"><td><b>${esc(d.number)}</b></td><td>${esc(d.kind)}</td><td>${esc(d.party)}</td><td>${dateBR(d.date)}</td><td>${money(d.total)}</td><td><button class="small secondary" onclick="viewDoc('${d.id}')">Visualizar / PDF</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhum documento emitido.</td></tr>'}</tbody></table></div>`;
+}
+function newDoc(){
+  let opts='<option value="">Item avulso / não cadastrado</option>'+db.tools.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} · ${esc(t.code)}</option>`).join('');
+  modal(`<h2>Emitir nota / comprovante interno</h2><form id="docForm"><div class="formgrid">${field('Tipo de documento','kind','Retirada / empréstimo','select','Retirada / empréstimo|Devolução|Compra|Venda|Locação|Uso / serviço')}${field('Responsável / cliente','party','')}${field('CPF / CNPJ','taxid','','text','',false)}${field('Data','date',today(),'date')}<div class="field"><label>Ferramenta</label><select name="tool">${opts}</select></div>${field('Quantidade','qty','1','number')}${field('Valor unitário (R$)','unit','0','number')}${field('Impostos / taxas (R$)','tax','0','number')}</div>${field('Observações','notes','','textarea','',false)}<div class="modalactions"><button type="button" class="secondary" onclick="closeModal()">Cancelar</button><button>Emitir documento</button></div></form>`);
+  document.getElementById('docForm').onsubmit=e=>{
+    e.preventDefault();let d=Object.fromEntries(new FormData(e.target)),tool=db.tools.find(t=>t.id===d.tool);
+    let doc={id:uid(),number:'PT-'+String(Date.now()).slice(-8),...d,toolName:tool?.name||'Item avulso',toolCode:tool?.code||'',total:(+d.qty*+d.unit)+ +d.tax};
+    db.docs.push(doc);
+    if(tool&&(d.kind==='Retirada / empréstimo'||d.kind==='Locação')){tool.status='Em uso';if(d.party)tool.responsible=d.party}
+    if(tool&&d.kind==='Devolução'){tool.status='Disponível';tool.responsible=''}
+    if(['Compra','Manutenção'].includes(d.kind)){db.moves.push({id:uid(),type:'Saída',description:'Documento '+doc.number+' · '+doc.toolName,value:doc.total,date:doc.date,status:'Pago',category:'Ferramentas',method:'Não informado'})}
+    if(d.kind==='Venda'){db.moves.push({id:uid(),type:'Entrada',description:'Documento '+doc.number+' · '+doc.toolName,value:doc.total,date:doc.date,status:'Pago',category:'Venda de ferramentas',method:'Não informado'})}
+    save();closeModal();viewDoc(doc.id);
+  };
+}
+function viewDoc(id){
+  let d=db.docs.find(x=>x.id===id);if(!d)return;
+  const s=db.settings;
+  document.getElementById('content').innerHTML=`<div class="pagehead no-print"><div><h1>Documento ${esc(d.number)}</h1><span class="muted">Comprovante gerencial interno</span></div><div><button onclick="window.print()">Salvar PDF / Imprimir</button> <button class="secondary" onclick="docsPage()">Voltar</button></div></div>
+  <div class="pdf-sheet">
+    <div class="pdf-top">
+      <div class="pdf-company">${pdfLogoHTML()}<div class="pdf-comp-info"><b>${esc(s.name)}</b><br>${esc(s.legalName)}<br>CNPJ: ${esc(s.cnpj)}<br>${esc(s.address)}</div></div>
+      <div class="pdf-contacts"><b>Data: ${dateBR(d.date)}</b><br>${esc(s.email)}<br>${esc(s.phone)}<br>${esc(s.phone2||'')}</div>
+    </div>
+    <div class="pdf-doc-title">Comprovante Interno ${esc(d.number)}</div>
+    <div class="pdf-client"><b>Tipo:</b> ${esc(d.kind)} · <b>Responsável / Cliente:</b> ${esc(d.party)} ${d.taxid ? `(CPF/CNPJ: ${esc(d.taxid)})` : ''}</div>
+    <table class="pdf-table"><thead><tr><th>Item</th><th>Código</th><th style="text-align:center">Qtd.</th><th style="text-align:right">Valor unit.</th><th style="text-align:right">Total</th></tr></thead>
+    <tbody><tr><td>${esc(d.toolName)}</td><td>${esc(d.toolCode||'-')}</td><td style="text-align:center">${esc(d.qty)}</td><td style="text-align:right">${money(d.unit)}</td><td style="text-align:right">${money(+d.qty*+d.unit)}</td></tr></tbody></table>
+    <div class="pdf-totals">
+      <div><span>Subtotal</span><b>${money(+d.qty*+d.unit)}</b></div>
+      <div><span>Taxas</span><b>${money(d.tax)}</b></div>
+      <div class="grand"><span>Total</span><span>${money(d.total)}</span></div>
+    </div>
+    ${d.notes ? `<div class="pdf-sec-title">Observações</div><div class="pdf-obs">${esc(d.notes)}</div>` : ''}
+    <div class="pdf-date-city">${esc(s.city||'Parnamirim')}, ${dateBR(d.date)}</div>
+    <div class="pdf-signs"><div class="pdf-sign-line"><b>Pro Torque</b><br>${esc(s.specialist)}</div><div class="pdf-sign-line"><b>${esc(d.party)}</b><br>Responsável / Cliente</div></div>
+    <div class="pdf-footer"><div>${esc(s.legalName)} · CNPJ: ${esc(s.cnpj)}<br>${esc(s.address)}</div><div style="text-align:right">${esc(s.email)}<br>${esc(s.phone)}</div></div>
+  </div>`;
+}
+
+/* FINANCEIRO */
+function filteredMoves(){
+  if(financePeriod==='month'){const m=currentMonth();return db.moves.filter(x=>String(x.date||'').startsWith(m))}
+  return db.moves;
+}
+function financePage(){
+  const list=filteredMoves();
+  let inc=list.filter(x=>x.type==='Entrada'&&x.status==='Pago').reduce((a,x)=>a+ +x.value,0),
+      out=list.filter(x=>x.type==='Saída'&&x.status==='Pago').reduce((a,x)=>a+ +x.value,0),
+      pend=list.filter(x=>x.status==='Pendente').reduce((a,x)=>a+ +x.value,0);
+  document.getElementById('content').innerHTML=`<div class="pagehead"><div><h1>Financeiro</h1><span class="muted">Controle de receitas, despesas e fluxo de caixa.</span></div><button onclick="openMove()">＋ Novo lançamento</button></div>
+  <div class="stats">${stat('Entradas pagas',money(inc),financePeriod==='month'?'Mês atual':'Todo o período')}${stat('Saídas pagas',money(out),financePeriod==='month'?'Mês atual':'Todo o período')}${stat('Saldo',money(inc-out),'Entradas menos saídas')}${stat('Pendências',money(pend),'A receber / a pagar')}</div>
+  <div class="toolbar"><input placeholder="Buscar lançamento..." oninput="filterTable('moveTable',this.value)"><select id="period" onchange="financePeriod=this.value;financePage()"><option value="all" ${financePeriod==='all'?'selected':''}>Todo o período</option><option value="month" ${financePeriod==='month'?'selected':''}>Este mês</option></select><button class="secondary" onclick="exportCSV()">Exportar CSV</button></div>
+  <div class="tablewrap"><table id="moveTable"><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Categoria</th><th>Pagamento</th><th>Status</th><th>Valor</th><th>Ações</th></tr></thead><tbody>${list.slice().reverse().map(x=>`<tr><td>${dateBR(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.description)}</td><td>${esc(x.category)}</td><td>${esc(x.method)}</td><td>${statusBadge(x.status)}</td><td>${money(x.value)}</td><td>${x.status==='Pendente'?`<button class="small success" onclick="markPaid('${x.id}')">Marcar pago</button> `:''}<button class="small secondary" onclick="editMove('${x.id}')">Editar</button> <button class="small danger" onclick="delMove('${x.id}')">Excluir</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Nenhum lançamento encontrado.</td></tr>'}</tbody></table></div>`;
+}
+function openMove(m={}){
+  modal(`<h2>${m.id?'Editar':'Novo'} lançamento financeiro</h2><form id="moveForm"><div class="formgrid">${field('Tipo','type',m.type||'Entrada','select','Entrada|Saída')}${field('Descrição','description',m.description||'')}${field('Categoria','category',m.category||'Serviços','select','Serviços|Peças|Compra de ferramentas|Manutenção de ferramentas|Contas fixas|Salários|Venda de ferramentas|Outros')}${field('Valor (R$)','value',m.value||'','number')}${field('Data','date',m.date||today(),'date')}${field('Forma de pagamento','method',m.method||'Pix','select','Pix|Dinheiro|Cartão de crédito|Cartão de débito|Transferência|Boleto|Outro')}${field('Status','status',m.status||'Pago','select','Pago|Pendente')}</div><div class="modalactions"><button type="button" class="secondary" onclick="closeModal()">Cancelar</button><button>Salvar lançamento</button></div></form>`);
+  document.getElementById('moveForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(m.id)Object.assign(m,d);else db.moves.push({id:uid(),...d});save();closeModal();financePage()}
+}
+function editMove(id){openMove(db.moves.find(x=>x.id===id))}
+function markPaid(id){const m=db.moves.find(x=>x.id===id);if(!m)return;m.status='Pago';save();financePage()}
+function delMove(id){if(confirm('Excluir lançamento?')){db.moves=db.moves.filter(x=>x.id!==id);save();financePage()}}
+
+/* RELATÓRIOS */
+function reportsPage(){let inc=db.moves.filter(x=>x.type==='Entrada'&&x.status==='Pago').reduce((a,x)=>a+ +x.value,0),out=db.moves.filter(x=>x.type==='Saída'&&x.status==='Pago').reduce((a,x)=>a+ +x.value,0),total=db.moves.reduce((a,x)=>a+ +x.value,0);document.getElementById('content').innerHTML=`<div class="pagehead"><div><h1>Relatórios</h1><span class="muted">Visão consolidada dos registros financeiros.</span></div><button onclick="exportCSV()">Exportar lançamentos CSV</button></div><div class="stats">${stat('Receitas pagas',money(inc))}${stat('Despesas pagas',money(out))}${stat('Resultado',money(inc-out))}${stat('Lançamentos',db.moves.length,'Total bruto '+money(total))}</div><div class="panel"><h3>Despesas por categoria</h3>${[...new Set(db.moves.filter(x=>x.type==='Saída').map(x=>x.category))].map(c=>{let v=db.moves.filter(x=>x.type==='Saída'&&x.category===c).reduce((a,x)=>a+ +x.value,0);return `<p><b>${esc(c)}</b> <span class="muted">· ${money(v)}</span></p><div class="chartbar"><span style="width:${out?Math.min(100,v/out*100):0}%"></span></div>`}).join('')||'<div class="empty">Sem despesas registradas.</div>'}</div>`}
+
+/* CONFIGURAÇÕES */
+function settingsPage(){
+  let s=db.settings;
+  document.getElementById('content').innerHTML=`<div class="pagehead"><div><h1>Configurações da oficina</h1><span class="muted">Dados exibidos no site público e no cabeçalho/rodapé dos PDFs de Orçamento e Ordem de Serviço.</span></div></div>
+  <div class="panel"><form id="settingsForm"><div class="formgrid">
+    ${field('Nome fantasia','name',s.name)}
+    ${field('Razão social (MEI / Empresa)','legalName',s.legalName)}
+    ${field('CNPJ','cnpj',s.cnpj)}
+    ${field('Responsável técnico','specialist',s.specialist)}
+    ${field('Cargo / especialidade','role',s.role)}
+    ${field('Cidade (para assinatura no PDF)','city',s.city||'Parnamirim')}
+    ${field('Telefone 1','phone',s.phone)}
+    ${field('Telefone 2','phone2',s.phone2||'','text','',false)}
+    ${field('WhatsApp (DDI + DDD + número)','whatsapp',s.whatsapp)}
+    ${field('E-mail comercial','email',s.email)}
+    <div class="field" style="grid-column:1/-1"><label>Endereço completo</label><input name="address" value="${esc(s.address)}"></div>
+    <div class="field" style="grid-column:1/-1"><label>Horário de funcionamento</label><input name="hours" value="${esc(s.hours)}"></div>
+  </div><button>Salvar dados</button></form>
+  <div class="toolbar" style="margin-top:16px">
+    <button class="secondary" onclick="backup()">Baixar backup JSON</button>
+    <label style="display:inline-flex;align-items:center;padding:10px 14px;border-radius:9px;font-weight:650;cursor:pointer;background:#1f252f;color:#e5e7eb;border:1px solid #262c36">Restaurar backup JSON<input type="file" accept="application/json" style="display:none" onchange="restoreBackup(event)"></label>
+    <button class="danger" onclick="resetData()">Restaurar padrão inicial</button>
+  </div></div>`;
+  document.getElementById('settingsForm').onsubmit=e=>{e.preventDefault();db.settings={...db.settings,...Object.fromEntries(new FormData(e.target))};save();alert('Dados atualizados com sucesso!');settingsPage()}
+}
+
+function restoreBackup(e){
+  const file=e.target.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(reader.result);
+      db={...defaults,...parsed,settings:{...defaults.settings,...(parsed.settings||{})}};
+      save();alert('Backup restaurado com sucesso.');page('dashboard');
+    }catch(err){alert('Arquivo JSON inválido.')}
+    e.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+function field(label,name,value='',type='text',options='',required=true){
+  const reqAttr=required?'required':'';
+  if(type==='select'){let ops=options.split('|').filter(Boolean).map(x=>`<option ${x===value?'selected':''}>${esc(x)}</option>`).join('');return `<div class="field"><label>${label}</label><select name="${name}" ${reqAttr}>${ops}</select></div>`}
+  if(type==='textarea')return `<div class="field" style="grid-column:1/-1"><label>${label}</label><textarea name="${name}" ${reqAttr}>${esc(value)}</textarea></div>`;
+  return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${['value','unit','tax','qty','total'].includes(name)?'step="0.01"':''} ${reqAttr}></div>`;
+}
+function modal(s){document.getElementById('modalroot').innerHTML=`<div class="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal">${s}</div></div>`}
+function closeModal(){document.getElementById('modalroot').innerHTML=''}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function filterTable(id,q){let x=q.toLowerCase();document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(x)?'':'none')}
+function filterStatus(id,v){document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=!v||r.dataset.status===v?'':'none')}
+function exportCSV(){let rows=[['Data','Tipo','Descrição','Categoria','Forma de pagamento','Status','Valor'],...filteredMoves().map(x=>[x.date,x.type,x.description,x.category,x.method,x.status,x.value])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');downloadBlob(csv,'relatorio-financeiro-protorque.csv','text/csv;charset=utf-8')}
+function backup(){downloadBlob(JSON.stringify(db,null,2),'backup-protorque.json','application/json')}
+function downloadBlob(data,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function resetData(){if(confirm('Restaurar os dados originais (incluindo Orçamento 006-2026 e OS 007-2026)?')){localStorage.removeItem(KEY);db=load();save();page('dashboard')}}
+syncPublic();todayEl();function todayEl(){document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})}
+if(sessionStorage.getItem('protorque_auth')==='1'){document.getElementById('login').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');page('dashboard')}
+</script></body></html>
